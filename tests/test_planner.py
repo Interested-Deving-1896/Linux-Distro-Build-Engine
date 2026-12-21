@@ -30,10 +30,15 @@ class PlannerTests(unittest.TestCase):
         self.assertFalse(plan["safety"]["performed_build"])
         self.assertEqual([step["id"] for step in plan["steps"]], ["stage3"])
 
-    def test_optional_prefix_is_separate_step(self):
+    def test_optional_prefix_is_distro_native_and_separate_step(self):
         request = dict(self.request, use_prefix=True)
         plan = make_plan(request, self.lock)
         self.assertEqual([step["id"] for step in plan["steps"]], ["stage3", "prefix"])
+        prefix = plan["steps"][1]
+        self.assertEqual(prefix["operation"], "distro-native-prefix-construction")
+        self.assertEqual(prefix["target"], self.request["target"])
+        self.assertEqual(prefix["adapter_status"], "not-implemented")
+        self.assertEqual(prefix["execution"], "not-implemented")
 
     def test_missing_target_is_rejected(self):
         with self.assertRaises(PlanError):
