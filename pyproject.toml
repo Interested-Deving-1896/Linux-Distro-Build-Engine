@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "linux-distro-build-engine"
+version = "0.1.0"
+description = "Agnostic, profile-driven Linux distribution build planning and orchestration"
+requires-python = ">=3.10"
+license = { text = "License pending dependency and source review" }
+authors = [{ name = "Interested-Deving-1896" }]
+
+[project.scripts]
+linux-distro-build-engine = "linux_distro_build_engine.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
