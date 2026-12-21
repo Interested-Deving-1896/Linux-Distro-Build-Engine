@@ -13,7 +13,7 @@
       "ref": "main",
       "commit": "e8fbdcb9470dadb8143a9493c8840510d3631765",
       "license_metadata": "MIT",
-      "role": "optional-gentoo-prefix"
+      "role": "distro-native-prefix-construction"
     },
     "recovery": {
       "repository": "https://github.com/Interested-Deving-1896/linux-distro-recovery",
