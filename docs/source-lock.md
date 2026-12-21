@@ -7,7 +7,7 @@ The following commits were observed on the upstream repositories' `main` branche
 | Component | Repository | Ref | Commit |
 |---|---|---|---|
 | Stage3 | `Interested-Deving-1896/linux-distro-stage3` | `main` | `2bb77f37264a5d38e80e1cedd1a3eccbcc782740` |
-| Gentoo Prefix | `Interested-Deving-1896/linux-distro-prefix` | `main` | `e8fbdcb9470dadb8143a9493c8840510d3631765` |
+| Distro-native Prefix | `Interested-Deving-1896/linux-distro-prefix` | `main` | `e8fbdcb9470dadb8143a9493c8840510d3631765` |
 | Recovery | `Interested-Deving-1896/linux-distro-recovery` | `main` | `4de8e4d3dbcaf0fa5f4410f05f44fd37cd4c1a9c` |
 | OTA | `Interested-Deving-1896/linux-over-the-air` | `main` | `19b011b8442bb3e92b937be6163f125a8c3657e3` |
 
