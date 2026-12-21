@@ -20,6 +20,10 @@
       "ref": "main",
       "commit": "4de8e4d3dbcaf0fa5f4410f05f44fd37cd4c1a9c",
       "license_metadata": "NOASSERTION",
+      "license_file_evidence": "GNU-GPL-3.0-text-present",
+      "license_review": "pending-project-grant-and-component-provenance",
+      "repository_identity": "linux-distro-recovery",
+      "identity_discrepancy": "README, clone instructions, mirror links, executable and Makefile still identify as penguins-recovery",
       "role": "recovery-artifact-lane"
     },
     "ota": {
