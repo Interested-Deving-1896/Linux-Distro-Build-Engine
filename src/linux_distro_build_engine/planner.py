@@ -15,12 +15,9 @@ class PlanError(ValueError):
     """Raised when a build request or source lock is invalid."""
 
 
-def load_lock(path: str | Path) -> dict[str, Any]:
-    try:
-        data = json.loads(Path(path).read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError) as exc:
-        raise PlanError(f"cannot read source lock: {exc}") from exc
-
+def _validate_lock(data: dict[str, Any]) -> dict[str, Any]:
+    if not isinstance(data, dict):
+        raise PlanError("source lock must be an object")
     if data.get("schema_version") != "linux-distro-source-lock.v1":
         raise PlanError("unsupported source-lock schema_version")
 
@@ -40,7 +37,16 @@ def load_lock(path: str | Path) -> dict[str, Any]:
     return data
 
 
+def load_lock(path: str | Path) -> dict[str, Any]:
+    try:
+        data = json.loads(Path(path).read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        raise PlanError(f"cannot read source lock: {exc}") from exc
+    return _validate_lock(data)
+
+
 def make_plan(request: dict[str, Any], lock: dict[str, Any]) -> dict[str, Any]:
+    lock = _validate_lock(lock)
     if request.get("schema_version") != REQUEST_VERSION:
         raise PlanError(f"schema_version must be {REQUEST_VERSION}")
 
