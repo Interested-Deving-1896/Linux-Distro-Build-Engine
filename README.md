@@ -8,14 +8,17 @@ This repository is the standalone integration and control plane for the BDFS OS 
 
 | Project | Responsibility | Integration stage |
 |---|---|---|
-| [linux-distro-stage3](https://github.com/Interested-Deving-1896/linux-distro-stage3) | Distro-specific stage3/rootfs bootstrap | Primary bootstrap backend |
-| [linux-distro-prefix](https://github.com/Interested-Deving-1896/linux-distro-prefix) | Optional Gentoo Prefix environment | Optional post-bootstrap environment |
+| [linux-distro-stage3](https://github.com/Interested-Deving-1896/linux-distro-stage3) | Distro-specific stage3/rootfs bootstrap through a shared multi-distro contract | Primary bootstrap backend |
+| [linux-distro-prefix](https://github.com/Interested-Deving-1896/linux-distro-prefix) | Distro-agnostic Prefix construction; each target distro uses its own adapter and native bootstrap/package model | Optional distro-native environment lane |
 | [linux-distro-recovery](https://github.com/Interested-Deving-1896/linux-distro-recovery) | Recovery images, UKIs, and recovery utilities | Separate recovery artifact lane |
 | [linux-over-the-air](https://github.com/Interested-Deving-1896/linux-over-the-air) | OTA client/server/update engine | Post-qualification delivery lane |
 
 ## Design principles
 
 - Keep upstream projects independently maintained and consume them through explicit adapters.
+- Stage3 and Prefix are both distro-agnostic orchestration contracts with distro-specific implementations; neither may assume Gentoo is the universal target.
+- A Prefix request must select a real adapter for the requested distro/release/architecture. The target selection must affect the actual construction backend and output manifest, not just labels or filenames.
+- Gentoo Prefix/Portage may remain one optional adapter/profile, never the common engine or a required dependency.
 - Pin every source to an immutable commit and record artifact digests and provenance.
 - Resolve a target/profile into a deterministic build plan before executing anything.
 - Run privileged or host-mutating bootstrap operations only in disposable, isolated workers.
@@ -29,7 +32,7 @@ See [docs/architecture.md](docs/architecture.md), [docs/request-contract.md](doc
 
 ## Current implementation status
 
-This repository is in its foundation phase. It now contains the integration architecture, source-lock baseline, security boundaries, an offline request planner, and fixture-backed unit tests. The planner emits a deterministic plan only; it does not execute a live distro build, recovery build, signing, artifact publication, OTA channel update, or device operation. The upstream adapters and isolated build workers are not yet implemented.
+This repository is in its foundation phase. It contains the integration architecture, source-lock baseline, security boundaries, an offline request planner, and fixture-backed unit tests. The planner emits a deterministic plan only; it does not execute a live distro build, Prefix construction, recovery build, signing, artifact publication, OTA channel update, or device operation. The upstream adapters and isolated build workers are not yet implemented. The existing Prefix upstream implementation is currently Gentoo-specific and must be replaced or extended before any non-Gentoo Prefix target can be claimed.
 
 ## Relationship to BDFS and FSA
 
