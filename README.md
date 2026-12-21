@@ -25,11 +25,11 @@ This repository is the standalone integration and control plane for the BDFS OS 
 
 ## Architecture
 
-See [docs/architecture.md](docs/architecture.md), [docs/source-lock.md](docs/source-lock.md), and [docs/security-boundaries.md](docs/security-boundaries.md).
+See [docs/architecture.md](docs/architecture.md), [docs/request-contract.md](docs/request-contract.md), [docs/source-lock.md](docs/source-lock.md), and [docs/security-boundaries.md](docs/security-boundaries.md).
 
 ## Current implementation status
 
-This repository is in its foundation/scaffolding phase. The initial integration contract and pinned source inventory are being established first. No live distro build, recovery build, signing, artifact publication, OTA channel update, or device operation is performed by this documentation scaffold.
+This repository is in its foundation phase. It now contains the integration architecture, source-lock baseline, security boundaries, an offline request planner, and fixture-backed unit tests. The planner emits a deterministic plan only; it does not execute a live distro build, recovery build, signing, artifact publication, OTA channel update, or device operation. The upstream adapters and isolated build workers are not yet implemented.
 
 ## Relationship to BDFS and FSA
 
