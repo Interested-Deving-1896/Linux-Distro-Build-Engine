@@ -1,0 +1,33 @@
+{
+  "schema_version": "linux-distro-source-lock.v1",
+  "sources": {
+    "stage3": {
+      "repository": "https://github.com/Interested-Deving-1896/linux-distro-stage3",
+      "ref": "main",
+      "commit": "2bb77f37264a5d38e80e1cedd1a3eccbcc782740",
+      "license_metadata": "GPL-3.0",
+      "role": "rootfs-bootstrap"
+    },
+    "prefix": {
+      "repository": "https://github.com/Interested-Deving-1896/linux-distro-prefix",
+      "ref": "main",
+      "commit": "e8fbdcb9470dadb8143a9493c8840510d3631765",
+      "license_metadata": "MIT",
+      "role": "optional-gentoo-prefix"
+    },
+    "recovery": {
+      "repository": "https://github.com/Interested-Deving-1896/linux-distro-recovery",
+      "ref": "main",
+      "commit": "4de8e4d3dbcaf0fa5f4410f05f44fd37cd4c1a9c",
+      "license_metadata": "NOASSERTION",
+      "role": "recovery-artifact-lane"
+    },
+    "ota": {
+      "repository": "https://github.com/Interested-Deving-1896/linux-over-the-air",
+      "ref": "main",
+      "commit": "19b011b8442bb3e92b937be6163f125a8c3657e3",
+      "license_metadata": "GPL-3.0",
+      "role": "qualified-artifact-delivery"
+    }
+  }
+}
