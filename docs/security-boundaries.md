@@ -11,12 +11,17 @@ A future stage3 worker must be disposable and isolated, with:
 - bounded CPU, memory, disk, process count, and wall-clock time;
 - a declared network policy and pinned repositories/bootstrap inputs;
 - controlled mounts and no access to host block devices;
+- no host package installation, global binfmt registration, or service restart from an adapter;
 - cleanup and failure-path tests;
 - artifact digest and provenance generation after worker exit.
 
+The current upstream Stage3 script recursively removes its configured rootfs and may install host packages or enable host binfmt handlers. Those behaviors are implementation risks to correct before the engine invokes it. A worker boundary alone does not excuse an unsafe path contract.
+
 ## Prefix
 
-The Prefix adapter must pin the stage3 input digest and all Prefix bootstrap inputs, including scripts, patches, repository snapshots, and toolchain identity. Mutable URLs and unqualified latest releases are prohibited in reproducible build plans.
+The Prefix adapter must pin the stage3 input digest and all distro-specific bootstrap inputs, including scripts, patches, repository snapshots, package metadata, and toolchain identity. Mutable URLs and unqualified latest releases are prohibited in reproducible build plans.
+
+Each Prefix adapter must run inside the same disposable worker boundary and may mutate only its assigned workspace. It must not install packages on the worker host, change host binfmt state, mount host devices, or write to host-global prefix locations. The target distro's package database and ABI semantics must remain intact.
 
 ## Recovery
 
