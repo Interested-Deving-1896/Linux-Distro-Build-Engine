@@ -15,14 +15,24 @@ Before implementation consumes any source, automation must verify that each comm
 
 ## License and provenance
 
-The observed GitHub metadata reports GPL-3.0 for stage3 and OTA, MIT for Prefix, and NOASSERTION for recovery. Recovery's repository README currently uses the project name `penguins-recovery`. The actual license text, file-level notices, transitive dependencies, and redistribution permissions must be reviewed before copying, vendoring, or redistributing any source or binary.
+Observed GitHub metadata reports GPL-3.0 for Stage3 and OTA, MIT for Prefix, and NOASSERTION for recovery.
+
+The recovery repository's source audit found that:
+- a `LICENSE` file exists and contains the GNU GPL Version 3 license text;
+- GitHub's license metadata still reports `NOASSERTION`;
+- the README's License section says no license was detected;
+- the LICENSE text does not by itself establish the project copyright holder, intended SPDX grant (`GPL-3.0-only` versus `GPL-3.0-or-later`), or the licenses/provenance of every adapted or vendored component;
+- the canonical repository is `linux-distro-recovery`, while the README heading, clone instructions, mirror links, executable and Makefile still identify as `penguins-recovery`.
+
+Therefore, do not describe recovery as having no LICENSE file, but do keep its effective project licensing/provenance status under review. Preserve the observed GPL-3.0 text evidence and the GitHub NOASSERTION metadata as separate facts until ownership, intent, source notices, and upstream compatibility are reviewed.
 
 Until that review is complete:
 
 - consume source repositories as separately maintained projects;
-- do not copy their implementation into this repository;
-- preserve source URL, commit, license metadata, and generated artifact digests;
-- do not claim the combined engine has a settled SPDX license.
+- do not copy, vendor, or redistribute recovery implementation or binaries;
+- preserve source URL, commit, observed license metadata, license-file evidence, and generated artifact digests;
+- do not claim the combined engine has a settled SPDX license;
+- preserve the canonical repository identity and record the penguins-recovery naming discrepancy without silently renaming the project.
 
 ## Lock updates
 
