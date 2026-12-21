@@ -81,10 +81,16 @@ def make_plan(request: dict[str, Any], lock: dict[str, Any]) -> dict[str, Any]:
         steps.append(
             {
                 "id": "prefix",
-                "operation": "gentoo-prefix",
+                "operation": "distro-native-prefix-construction",
+                "target": {
+                    "distro": target["distro"],
+                    "release": target["release"],
+                    "architecture": target["architecture"],
+                },
                 "source": sources["prefix"]["repository"],
                 "commit": sources["prefix"]["commit"],
                 "requires_input": "verified-stage3-artifact-digest",
+                "adapter_status": "not-implemented",
                 "execution": "not-implemented",
             }
         )
